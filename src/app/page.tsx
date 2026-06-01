@@ -1,65 +1,248 @@
-import Image from "next/image";
+import Link from 'next/link'
+import Topbar from '@/components/ui/Topbar'
+import Button from '@/components/ui/Button'
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-cream">
+      <Topbar />
+
+      {/* Hero */}
+      <section className="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-20 grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+        <div>
+          <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-terra mb-5">
+            Hecho en Guatemala · Entrega en 24–48h
+          </p>
+          <h1
+            className="font-display font-semibold leading-[0.98] tracking-tight mb-6"
+            style={{ fontSize: 'clamp(42px, 5.2vw, 74px)' }}
+          >
+            Tus momentos,{' '}
+            <em className="italic text-terra">en tus manos</em>{' '}
+            en menos de dos días.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-[18px] leading-relaxed text-ink-soft max-w-[460px] mb-8 font-light">
+            Subí tus fotos, editalas a tu gusto y recibí impresiones, polaroids y
+            mini-álbumes en tu puerta. Sin filas, sin esperas de una semana.
+          </p>
+          <div className="flex gap-4 flex-wrap">
+            <Link href="/productos">
+              <Button variant="primary" size="lg">Crear el mío</Button>
+            </Link>
+            <Link href="/productos/polaroid-retro">
+              <Button variant="ghost" size="lg">Ver el editor</Button>
+            </Link>
+          </div>
+          <p className="text-[13px] text-ink-soft mt-5 flex items-center gap-2">
+            <span>📦</span>
+            <span>
+              <strong className="text-ink">+312 millones</strong> de polaroids se
+              imprimieron en el mundo en 2024. Lo análogo volvió.
+            </span>
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Collage */}
+        <div className="relative h-[420px] md:h-[520px]">
+          <PolaroidFrame
+            className="absolute top-[10px] left-[30px] w-[200px] h-[250px] md:w-[230px] md:h-[280px]"
+            rotate="-6deg"
+            zIndex={3}
+            caption="verano '24"
+            color="linear-gradient(135deg,#e8a87c,#c0553b)"
+            hasTape
+          />
+          <PolaroidFrame
+            className="absolute top-[60px] right-[20px] w-[175px] h-[220px] md:w-[200px] md:h-[248px]"
+            rotate="5deg"
+            zIndex={2}
+            caption="nosotros"
+            color="linear-gradient(135deg,#6e7e63,#3f4d39)"
+          />
+          <PolaroidFrame
+            className="absolute bottom-0 left-[100px] w-[190px] h-[235px] md:w-[215px] md:h-[262px]"
+            rotate="3deg"
+            zIndex={4}
+            caption="la abuela"
+            color="linear-gradient(135deg,#d8b48a,#9e7b54)"
+          />
         </div>
-      </main>
+      </section>
+
+      {/* Pillars */}
+      <section className="max-w-[1280px] mx-auto px-6 md:px-12 py-12 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-10">
+        {[
+          {
+            num: '01 / Velocidad',
+            title: 'Listo en 24–48 horas',
+            body: 'Mientras otros tardan 5 a 7 días, nosotros imprimimos y entregamos en la capital en menos de dos días.',
+          },
+          {
+            num: '02 / Experiencia',
+            title: 'Editor pensado para el celular',
+            body: 'Recortá, ajustá, agregá filtros y texto desde tu teléfono. Vista previa real de cómo se verá impreso.',
+          },
+          {
+            num: '03 / Curaduría',
+            title: 'Pocos productos, bien hechos',
+            body: 'No vendemos de todo. Tres formatos elegidos para que cada entrega se sienta especial.',
+          },
+        ].map((p) => (
+          <div key={p.num}>
+            <span className="font-display text-[15px] text-terra font-semibold block mb-3">
+              {p.num}
+            </span>
+            <h3 className="font-display text-[22px] font-semibold mb-2 tracking-tight">
+              {p.title}
+            </h3>
+            <p className="text-[15px] leading-relaxed text-ink-soft">{p.body}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* Showcase */}
+      <section className="max-w-[1280px] mx-auto px-6 md:px-12 pb-24">
+        <div className="text-center mb-12">
+          <h2 className="font-display font-semibold text-[38px] md:text-[42px] tracking-tight mb-3">
+            Elegí tu formato
+          </h2>
+          <p className="text-ink-soft text-[16px]">
+            Tres maneras de volver físico lo que vivís en digital.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ProductCard
+            href="/productos/impresion-clasica"
+            badge="Clásico"
+            name="Impresión clásica"
+            desc="Tus fotos de siempre, en papel mate o brillante."
+            price="desde Q5"
+            time="24–48h"
+            gradient="linear-gradient(135deg,#e8c9a0,#cf9a6a)"
+          />
+          <ProductCard
+            href="/productos/polaroid-retro"
+            badge="★ Favorito"
+            name="Polaroid retro"
+            desc="El formato instantáneo con marco blanco para escribir."
+            price="pack desde Q60"
+            time="24–48h"
+            gradient="linear-gradient(135deg,#cfa37a,#a8694a)"
+          />
+          <ProductCard
+            href="/productos/mini-album"
+            badge="Premium"
+            name="Mini-álbum de bolsillo"
+            desc="20 a 40 páginas para contar toda una historia."
+            price="desde Q180"
+            time="3–5 días"
+            gradient="linear-gradient(135deg,#8a9a7d,#5c6b50)"
+          />
+        </div>
+      </section>
+
+      <footer className="text-center py-10 text-[12px] text-ink-soft border-t border-line">
+        Proyecto BTStudios × Optima Studio Corp · 2026 · Codename: revela (nombre provisional)
+      </footer>
     </div>
-  );
+  )
+}
+
+function PolaroidFrame({
+  className,
+  rotate,
+  zIndex,
+  caption,
+  color,
+  hasTape = false,
+}: {
+  className: string
+  rotate: string
+  zIndex: number
+  caption: string
+  color: string
+  hasTape?: boolean
+}) {
+  return (
+    <div
+      className={`${className} bg-white p-3 pb-10 rounded-sm relative`}
+      style={{
+        transform: `rotate(${rotate})`,
+        zIndex,
+        boxShadow: '0 18px 40px rgba(39,32,25,0.14)',
+      }}
+    >
+      {hasTape && (
+        <div
+          className="absolute -top-3 left-1/2 w-16 h-5 rounded-sm"
+          style={{
+            background: 'rgba(192,85,59,0.22)',
+            transform: 'translateX(-50%) rotate(-3deg)',
+          }}
+        />
+      )}
+      <div
+        className="w-full rounded-sm"
+        style={{ background: color, aspectRatio: '1/1' }}
+      />
+      <span className="absolute bottom-3 left-0 right-0 text-center font-display italic text-[13px] text-ink-soft">
+        {caption}
+      </span>
+    </div>
+  )
+}
+
+function ProductCard({
+  href,
+  badge,
+  name,
+  desc,
+  price,
+  time,
+  gradient,
+}: {
+  href: string
+  badge: string
+  name: string
+  desc: string
+  price: string
+  time: string
+  gradient: string
+}) {
+  return (
+    <Link
+      href={href}
+      className="block bg-paper border border-line rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:border-terra no-underline text-ink"
+      style={{ boxShadow: 'none' }}
+    >
+      <div
+        className="h-[230px] relative flex items-center justify-center"
+        style={{ background: gradient }}
+      >
+        <span className="absolute top-3.5 left-3.5 bg-[rgba(252,249,242,0.92)] text-[11px] font-bold tracking-[0.08em] uppercase px-3 py-1.5 rounded-full text-ink">
+          {badge}
+        </span>
+        <div
+          className="bg-white p-2.5 pb-8 rounded-sm"
+          style={{
+            boxShadow: '0 10px 24px rgba(39,32,25,0.2)',
+            transform: 'rotate(-3deg)',
+          }}
+        >
+          <div className="w-28 h-28 bg-white/40 rounded-sm" />
+        </div>
+      </div>
+      <div className="p-5">
+        <h3 className="font-display text-[22px] font-semibold mb-1.5">{name}</h3>
+        <p className="text-[14px] text-ink-soft leading-snug mb-4 min-h-[42px]">{desc}</p>
+        <div className="flex justify-between items-center pt-3.5 border-t border-line">
+          <span className="font-display text-[20px] font-semibold">{price}</span>
+          <span className="text-[12px] font-semibold text-sage bg-[rgba(110,126,99,0.12)] px-2.5 py-1 rounded-full">
+            {time}
+          </span>
+        </div>
+      </div>
+    </Link>
+  )
 }
