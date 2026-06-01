@@ -143,7 +143,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="text-center py-10 text-[12px] text-ink-soft border-t border-line">
-        Proyecto BTStudios × Optima Studio Corp · 2026 · Codename: revela (nombre provisional)
+        Proyecto BTStudios × Optima Studio Corp · 2026 · PictiFy
       </footer>
     </div>
   )

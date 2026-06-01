@@ -35,7 +35,7 @@ export async function createCheckout(order: Order): Promise<RecurrenteCheckout> 
     body: JSON.stringify({
       items: [
         {
-          name: 'Pedido revela',
+          name: 'Pedido PictiFy',
           description: `Pedido #${order.id.slice(0, 8)}`,
           unit_amount: order.total_centavos,
           quantity: 1,

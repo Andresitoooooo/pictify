@@ -23,7 +23,7 @@ export default function Topbar({ cartCount = 0, rightAction }: TopbarProps) {
           style={{ boxShadow: '0 0 0 4px rgba(192,85,59,0.18)' }}
         />
         <span className="font-display font-semibold text-2xl tracking-tight text-ink">
-          revela
+          PictiFy
         </span>
         <span className="font-body font-medium text-[10px] tracking-[0.18em] uppercase text-ink-soft bg-cream-2 px-2 py-1 rounded-full border border-line">
           by BTStudios

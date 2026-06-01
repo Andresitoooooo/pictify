@@ -15,7 +15,7 @@ const hanken = Hanken_Grotesk({
 })
 
 export const metadata: Metadata = {
-  title: 'revela — Impresiones fotográficas en 24–48h',
+  title: 'PictiFy — Impresiones fotográficas en 24–48h',
   description:
     'Subí tus fotos, editalas a tu gusto y recibí impresiones, polaroids y mini-álbumes en tu puerta. Hecho en Guatemala.',
 }

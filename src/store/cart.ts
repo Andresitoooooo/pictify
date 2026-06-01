@@ -42,6 +42,6 @@ export const useCartStore = create<CartStore>()(
       setDelivery: (delivery) => set({ delivery }),
       clear: () => set({ items: [], delivery: null }),
     }),
-    { name: 'revela-cart' }
+    { name: 'pictify-cart' }
   )
 )
