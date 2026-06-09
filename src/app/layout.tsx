@@ -1,16 +1,30 @@
 import type { Metadata } from 'next'
-import { Fraunces, Hanken_Grotesk } from 'next/font/google'
+import { Instrument_Serif, Hanken_Grotesk, Caveat } from 'next/font/google'
 import './globals.css'
 
-const fraunces = Fraunces({
+// Display / titulares / momentos emocionales
+// Instrument Serif: peso único 400, con italic para énfasis editorial
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-nf-serif',
   display: 'swap',
 })
 
-const hanken = Hanken_Grotesk({
+// Cuerpo / UI / botones / labels — cargar solo los pesos usados
+const hankenGrotesk = Hanken_Grotesk({
   subsets: ['latin'],
-  variable: '--font-hanken',
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-nf-sans',
+  display: 'swap',
+})
+
+// Acento manuscrito — solo captions de polaroid y micro-momentos emocionales
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-nf-accent',
   display: 'swap',
 })
 
@@ -26,7 +40,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="es" className={`${fraunces.variable} ${hanken.variable}`}>
+    <html
+      lang="es"
+      className={`${instrumentSerif.variable} ${hankenGrotesk.variable} ${caveat.variable}`}
+    >
       <body>{children}</body>
     </html>
   )

@@ -84,7 +84,7 @@ export default function CheckoutClient() {
           value={delivery[key]}
           placeholder={placeholder}
           onChange={(e) => setLocalDelivery((d) => ({ ...d, [key]: e.target.value }))}
-          className={`w-full px-3.5 py-3 border rounded-xl font-body text-[15px] bg-paper text-ink focus:outline-none transition-colors ${
+          className={`w-full px-3.5 py-3 border rounded-xl font-sans text-[15px] bg-paper text-ink focus:outline-none transition-colors ${
             errors[key] ? 'border-terra' : 'border-line focus:border-terra'
           }`}
         />
@@ -112,8 +112,8 @@ export default function CheckoutClient() {
       <div>
         {/* Delivery */}
         <div className="mb-8">
-          <h3 className="font-display text-[22px] font-semibold mb-5 flex items-center gap-2.5">
-            <span className="w-6 h-6 rounded-full bg-terra text-white font-body text-[13px] font-bold flex items-center justify-center">
+          <h3 className="font-serif text-[22px] font-semibold mb-5 flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-terra text-white font-sans text-[13px] font-bold flex items-center justify-center">
               1
             </span>
             ¿A dónde lo enviamos?
@@ -132,8 +132,8 @@ export default function CheckoutClient() {
 
         {/* Payment */}
         <div>
-          <h3 className="font-display text-[22px] font-semibold mb-5 flex items-center gap-2.5">
-            <span className="w-6 h-6 rounded-full bg-terra text-white font-body text-[13px] font-bold flex items-center justify-center">
+          <h3 className="font-serif text-[22px] font-semibold mb-5 flex items-center gap-2.5">
+            <span className="w-6 h-6 rounded-full bg-terra text-white font-sans text-[13px] font-bold flex items-center justify-center">
               2
             </span>
             Método de pago
@@ -144,7 +144,7 @@ export default function CheckoutClient() {
               <strong className="text-[15px] font-semibold block">Tarjeta de crédito o débito</strong>
               <small className="text-[12px] text-ink-soft">Pago seguro · Visa, Mastercard, hasta 12 cuotas</small>
             </div>
-            <span className="font-display font-semibold text-[15px] text-terra">Recurrente</span>
+            <span className="font-serif font-semibold text-[15px] text-terra">Recurrente</span>
           </div>
           <p className="text-[13px] text-ink-soft leading-relaxed">
             El pago se procesa antes de imprimir. Te enviamos confirmación por correo.
@@ -156,7 +156,7 @@ export default function CheckoutClient() {
       <div
         className="bg-paper border border-line rounded-2xl p-7 sticky top-24"
       >
-        <h3 className="font-display font-semibold text-[20px] mb-5">Tu pedido</h3>
+        <h3 className="font-serif font-semibold text-[20px] mb-5">Tu pedido</h3>
 
         {items.map((item) => (
           <div key={item.variantId} className="flex gap-3.5 pb-5 mb-5 border-b border-line">
@@ -186,7 +186,7 @@ export default function CheckoutClient() {
           <span>Envío · {delivery.zona || 'Zona central'}</span>
           <span>{formatGTQ(envio)}</span>
         </div>
-        <div className="flex justify-between font-display text-[22px] font-semibold text-ink border-t border-line pt-3.5 mt-1.5">
+        <div className="flex justify-between font-serif text-[22px] font-semibold text-ink border-t border-line pt-3.5 mt-1.5">
           <span>Total</span>
           <span>{formatGTQ(total)}</span>
         </div>

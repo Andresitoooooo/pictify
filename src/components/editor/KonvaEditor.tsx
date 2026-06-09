@@ -168,7 +168,7 @@ export default function KonvaEditor({
           {/* Caption */}
           <div className="absolute bottom-4 left-0 right-0 text-center">
             <span
-              className="font-display italic text-[18px]"
+              className="font-accent text-[20px]"
               style={{ color: '#42382e' }}
             >
               {caption || 'tu momento ☀'}

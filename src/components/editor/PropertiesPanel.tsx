@@ -99,7 +99,7 @@ export default function PropertiesPanel({
           onChange={(e) => setCaption(e.target.value)}
           placeholder="tu momento ☀"
           maxLength={40}
-          className="w-full px-3.5 py-3 border border-line rounded-xl bg-cream text-ink font-display italic text-[15px] focus:outline-none focus:border-terra transition-colors"
+          className="w-full px-3.5 py-3 border border-line rounded-xl bg-cream text-ink font-accent text-[16px] focus:outline-none focus:border-terra transition-colors"
         />
       </div>
 
@@ -113,7 +113,7 @@ export default function PropertiesPanel({
           <span>Envío est.</span>
           <span>{formatGTQ(envio)}</span>
         </div>
-        <div className="flex justify-between font-display text-[20px] font-semibold text-ink mt-2.5">
+        <div className="flex justify-between font-serif text-[20px] font-semibold text-ink mt-2.5">
           <span>Total</span>
           <span>{formatGTQ(total)}</span>
         </div>

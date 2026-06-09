@@ -1,0 +1,11 @@
+# Firebase App Hosting — configuración del backend
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  # Demo/pitch: una sola instancia para que el estado en memoria
+  # (Map de pedidos en /api/orders) persista durante la sesión.
+  minInstances: 0
+  maxInstances: 1
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512

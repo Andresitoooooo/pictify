@@ -18,7 +18,7 @@ export default async function OrderPage({
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
-        <h1 className="font-display font-semibold text-[36px] tracking-tight mb-3">
+        <h1 className="font-serif font-semibold text-[36px] tracking-tight mb-3">
           ¡Pedido recibido!
         </h1>
         <p className="text-ink-soft text-[16px] leading-relaxed mb-6">
@@ -28,7 +28,7 @@ export default async function OrderPage({
           <p className="text-[13px] font-bold tracking-wider uppercase text-ink-soft mb-2">
             Número de pedido
           </p>
-          <p className="font-display text-[20px] font-semibold text-terra">{id.slice(0, 16)}…</p>
+          <p className="font-serif text-[20px] font-semibold text-terra">{id.slice(0, 16)}…</p>
         </div>
         <OrderStatusClient orderId={id} />
         <div className="flex flex-col gap-3 mt-8">

@@ -50,7 +50,7 @@ export default function EditorShell({
           <Link href={`/productos/${product.slug}`} className="text-[14px] text-ink-soft flex items-center gap-1.5 hover:text-ink transition-colors">
             ← Volver
           </Link>
-          <span className="font-display font-semibold text-[18px]">
+          <span className="font-serif font-semibold text-[18px]">
             Editor · {product.nombre}
           </span>
           {variant && (

@@ -40,12 +40,12 @@ export default function ProductDetailClient({ product }: { product: Product }) {
       <p className="text-terra font-semibold text-[13px] tracking-[0.1em] uppercase mb-2">
         {product.tipo === 'polaroid' ? '★ El favorito' : product.tipo === 'album' ? '★ Premium' : 'Clásico'}
       </p>
-      <h1 className="font-display font-semibold text-[42px] md:text-[46px] tracking-tight mb-2">
+      <h1 className="font-serif font-semibold text-[42px] md:text-[46px] tracking-tight mb-2">
         {product.nombre}
       </h1>
-      <p className="font-display text-[32px] font-semibold mb-5">
+      <p className="font-serif text-[32px] font-semibold mb-5">
         desde {formatGTQ(Math.min(...variants.map((v) => v.precio_centavos)))}
-        <span className="font-body text-[15px] font-normal text-ink-soft ml-2">
+        <span className="font-sans text-[15px] font-normal text-ink-soft ml-2">
           / {variants[0]?.nombre}
         </span>
       </p>
@@ -65,7 +65,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                 : 'border-line bg-paper hover:border-ink-soft'
             }`}
           >
-            <span className="font-display text-[22px] font-semibold block">{v.nombre.split('·')[0].trim()}</span>
+            <span className="font-serif text-[22px] font-semibold block">{v.nombre.split('·')[0].trim()}</span>
             <span className="text-[12px] text-ink-soft mt-1 block">{formatGTQ(v.precio_centavos)}</span>
           </button>
         ))}

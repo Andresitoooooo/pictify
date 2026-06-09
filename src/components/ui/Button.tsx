@@ -8,7 +8,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ variant = 'primary', size = 'md', className = '', children, ...props }, ref) => {
     const base =
-      'font-body font-semibold rounded-full transition-all duration-250 cursor-pointer border-none inline-flex items-center justify-center tracking-wide'
+      'font-sans font-semibold rounded-full transition-all duration-250 cursor-pointer border-none inline-flex items-center justify-center tracking-wide'
 
     const variants = {
       primary:

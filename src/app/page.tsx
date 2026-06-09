@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Topbar from '@/components/ui/Topbar'
 import Button from '@/components/ui/Button'
+import { HERO_IMGS, CARD_IMGS } from '@/lib/images'
 
 export default function LandingPage() {
   return (
@@ -14,7 +15,7 @@ export default function LandingPage() {
             Hecho en Guatemala · Entrega en 24–48h
           </p>
           <h1
-            className="font-display font-semibold leading-[0.98] tracking-tight mb-6"
+            className="font-serif leading-[0.98] tracking-tight mb-6"
             style={{ fontSize: 'clamp(42px, 5.2vw, 74px)' }}
           >
             Tus momentos,{' '}
@@ -45,32 +46,33 @@ export default function LandingPage() {
         {/* Collage */}
         <div className="relative h-[420px] md:h-[520px]">
           <PolaroidFrame
-            className="absolute top-[10px] left-[30px] w-[200px] h-[250px] md:w-[230px] md:h-[280px]"
+            positioning="absolute top-[10px] left-[30px] w-[200px] h-[250px] md:w-[230px] md:h-[280px]"
             rotate="-6deg"
             zIndex={3}
-            caption="verano '24"
-            color="linear-gradient(135deg,#e8a87c,#c0553b)"
+            caption="el concierto"
+            imgSrc={HERO_IMGS.concierto}
             hasTape
           />
           <PolaroidFrame
-            className="absolute top-[60px] right-[20px] w-[175px] h-[220px] md:w-[200px] md:h-[248px]"
+            positioning="absolute top-[60px] right-[20px] w-[175px] h-[220px] md:w-[200px] md:h-[248px]"
             rotate="5deg"
             zIndex={2}
             caption="nosotros"
-            color="linear-gradient(135deg,#6e7e63,#3f4d39)"
+            imgSrc={HERO_IMGS.cita}
           />
           <PolaroidFrame
-            className="absolute bottom-0 left-[100px] w-[190px] h-[235px] md:w-[215px] md:h-[262px]"
+            positioning="absolute bottom-0 left-[100px] w-[190px] h-[235px] md:w-[215px] md:h-[262px]"
             rotate="3deg"
             zIndex={4}
-            caption="la abuela"
-            color="linear-gradient(135deg,#d8b48a,#9e7b54)"
+            caption="nuestra boda"
+            imgSrc={HERO_IMGS.boda}
+            imgPosition="top"
           />
         </div>
       </section>
 
       {/* Pillars */}
-      <section className="max-w-[1280px] mx-auto px-6 md:px-12 py-12 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-10">
+      <section id="como-funciona" className="max-w-[1280px] mx-auto px-6 md:px-12 py-12 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-10">
         {[
           {
             num: '01 / Velocidad',
@@ -89,10 +91,10 @@ export default function LandingPage() {
           },
         ].map((p) => (
           <div key={p.num}>
-            <span className="font-display text-[15px] text-terra font-semibold block mb-3">
+            <span className="font-serif text-[15px] text-terra block mb-3">
               {p.num}
             </span>
-            <h3 className="font-display text-[22px] font-semibold mb-2 tracking-tight">
+            <h3 className="font-serif text-[22px] mb-2 tracking-tight">
               {p.title}
             </h3>
             <p className="text-[15px] leading-relaxed text-ink-soft">{p.body}</p>
@@ -101,9 +103,9 @@ export default function LandingPage() {
       </section>
 
       {/* Showcase */}
-      <section className="max-w-[1280px] mx-auto px-6 md:px-12 pb-24">
+      <section id="inspiracion" className="max-w-[1280px] mx-auto px-6 md:px-12 pb-24">
         <div className="text-center mb-12">
-          <h2 className="font-display font-semibold text-[38px] md:text-[42px] tracking-tight mb-3">
+          <h2 className="font-serif text-[38px] md:text-[42px] tracking-tight mb-3">
             Elegí tu formato
           </h2>
           <p className="text-ink-soft text-[16px]">
@@ -119,7 +121,7 @@ export default function LandingPage() {
             desc="Tus fotos de siempre, en papel mate o brillante."
             price="desde Q5"
             time="24–48h"
-            gradient="linear-gradient(135deg,#e8c9a0,#cf9a6a)"
+            imgSrc={CARD_IMGS.print}
           />
           <ProductCard
             href="/productos/polaroid-retro"
@@ -128,7 +130,7 @@ export default function LandingPage() {
             desc="El formato instantáneo con marco blanco para escribir."
             price="pack desde Q60"
             time="24–48h"
-            gradient="linear-gradient(135deg,#cfa37a,#a8694a)"
+            imgSrc={CARD_IMGS.polaroid}
           />
           <ProductCard
             href="/productos/mini-album"
@@ -137,7 +139,7 @@ export default function LandingPage() {
             desc="20 a 40 páginas para contar toda una historia."
             price="desde Q180"
             time="3–5 días"
-            gradient="linear-gradient(135deg,#8a9a7d,#5c6b50)"
+            imgSrc={CARD_IMGS.album}
           />
         </div>
       </section>
@@ -150,45 +152,57 @@ export default function LandingPage() {
 }
 
 function PolaroidFrame({
-  className,
+  positioning,
   rotate,
   zIndex,
   caption,
-  color,
+  imgSrc,
+  imgPosition = 'center',
   hasTape = false,
 }: {
-  className: string
+  positioning: string
   rotate: string
   zIndex: number
   caption: string
-  color: string
+  imgSrc: string
+  imgPosition?: 'center' | 'top'
   hasTape?: boolean
 }) {
   return (
-    <div
-      className={`${className} bg-white p-3 pb-10 rounded-sm relative`}
-      style={{
-        transform: `rotate(${rotate})`,
-        zIndex,
-        boxShadow: '0 18px 40px rgba(39,32,25,0.14)',
-      }}
-    >
-      {hasTape && (
-        <div
-          className="absolute -top-3 left-1/2 w-16 h-5 rounded-sm"
-          style={{
-            background: 'rgba(192,85,59,0.22)',
-            transform: 'translateX(-50%) rotate(-3deg)',
-          }}
-        />
-      )}
+    <div style={{ position: 'absolute' }} className={positioning}>
       <div
-        className="w-full rounded-sm"
-        style={{ background: color, aspectRatio: '1/1' }}
-      />
-      <span className="absolute bottom-3 left-0 right-0 text-center font-display italic text-[13px] text-ink-soft">
-        {caption}
-      </span>
+        className="relative w-full h-full bg-white p-3 pb-10 rounded-sm"
+        style={{
+          transform: `rotate(${rotate})`,
+          zIndex,
+          boxShadow: '0 18px 40px rgba(39,32,25,0.14)',
+        }}
+      >
+        {hasTape && (
+          <div
+            className="absolute -top-3 left-1/2 w-16 h-5 rounded-sm"
+            style={{
+              background: 'rgba(192,85,59,0.22)',
+              transform: 'translateX(-50%) rotate(-3deg)',
+            }}
+          />
+        )}
+        <div
+          className="w-full rounded-sm overflow-hidden"
+          style={{ aspectRatio: '1/1' }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={imgSrc}
+            alt={caption}
+            className="w-full h-full object-cover"
+            style={{ objectPosition: imgPosition === 'top' ? 'center 20%' : 'center center' }}
+          />
+        </div>
+        <span className="absolute bottom-3 left-0 right-0 text-center font-accent text-[13px] text-ink-soft">
+          {caption}
+        </span>
+      </div>
     </div>
   )
 }
@@ -200,7 +214,7 @@ function ProductCard({
   desc,
   price,
   time,
-  gradient,
+  imgSrc,
 }: {
   href: string
   badge: string
@@ -208,7 +222,7 @@ function ProductCard({
   desc: string
   price: string
   time: string
-  gradient: string
+  imgSrc: string
 }) {
   return (
     <Link
@@ -217,14 +231,20 @@ function ProductCard({
       style={{ boxShadow: 'none' }}
     >
       <div
-        className="h-[230px] relative flex items-center justify-center"
-        style={{ background: gradient }}
+        className="h-[230px] relative flex items-center justify-center overflow-hidden"
       >
-        <span className="absolute top-3.5 left-3.5 bg-[rgba(252,249,242,0.92)] text-[11px] font-bold tracking-[0.08em] uppercase px-3 py-1.5 rounded-full text-ink">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={imgSrc}
+          alt={name}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0" style={{ background: 'rgba(39,32,25,0.25)' }} />
+        <span className="absolute top-3.5 left-3.5 bg-[rgba(252,249,242,0.92)] text-[11px] font-bold tracking-[0.08em] uppercase px-3 py-1.5 rounded-full text-ink z-10">
           {badge}
         </span>
         <div
-          className="bg-white p-2.5 pb-8 rounded-sm"
+          className="bg-white p-2.5 pb-8 rounded-sm relative z-10"
           style={{
             boxShadow: '0 10px 24px rgba(39,32,25,0.2)',
             transform: 'rotate(-3deg)',
@@ -234,10 +254,10 @@ function ProductCard({
         </div>
       </div>
       <div className="p-5">
-        <h3 className="font-display text-[22px] font-semibold mb-1.5">{name}</h3>
+        <h3 className="font-serif text-[22px] mb-1.5">{name}</h3>
         <p className="text-[14px] text-ink-soft leading-snug mb-4 min-h-[42px]">{desc}</p>
         <div className="flex justify-between items-center pt-3.5 border-t border-line">
-          <span className="font-display text-[20px] font-semibold">{price}</span>
+          <span className="font-serif text-[20px]">{price}</span>
           <span className="text-[12px] font-semibold text-sage bg-[rgba(110,126,99,0.12)] px-2.5 py-1 rounded-full">
             {time}
           </span>

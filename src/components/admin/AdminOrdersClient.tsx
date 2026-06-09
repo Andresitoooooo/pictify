@@ -105,7 +105,7 @@ export default function AdminOrdersClient() {
                 {statusInfo.label}
               </span>
 
-              <span className="font-display font-semibold text-[18px] shrink-0">
+              <span className="font-serif font-semibold text-[18px] shrink-0">
                 {formatGTQ(order.total_centavos)}
               </span>
 
@@ -158,7 +158,7 @@ export default function AdminOrdersClient() {
                         </div>
                       ))}
                     </div>
-                    <div className="mt-3 pt-3 border-t border-line flex justify-between font-display font-semibold text-[18px]">
+                    <div className="mt-3 pt-3 border-t border-line flex justify-between font-serif font-semibold text-[18px]">
                       <span>Total</span>
                       <span>{formatGTQ(order.total_centavos)}</span>
                     </div>

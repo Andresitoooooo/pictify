@@ -2,11 +2,12 @@ import Link from 'next/link'
 import Topbar from '@/components/ui/Topbar'
 import { CATALOG } from '@/lib/catalog-data'
 import { formatGTQ } from '@/lib/pricing'
+import { CARD_IMGS } from '@/lib/images'
 
-const GRADIENTS: Record<string, string> = {
-  print: 'linear-gradient(135deg,#e8c9a0,#cf9a6a)',
-  polaroid: 'linear-gradient(135deg,#cfa37a,#a8694a)',
-  album: 'linear-gradient(135deg,#8a9a7d,#5c6b50)',
+const THUMB_IMGS: Record<string, string> = {
+  print:    CARD_IMGS.print,
+  polaroid: CARD_IMGS.polaroid,
+  album:    CARD_IMGS.album,
 }
 
 export default function CatalogPage() {
@@ -19,7 +20,7 @@ export default function CatalogPage() {
           <p className="text-[11px] font-bold tracking-[0.22em] uppercase text-terra mb-3">
             Catálogo
           </p>
-          <h1 className="font-display font-semibold text-[38px] md:text-[50px] tracking-tight">
+          <h1 className="font-serif font-semibold text-[38px] md:text-[50px] tracking-tight">
             Elegí tu formato
           </h1>
           <p className="text-ink-soft text-[16px] mt-3">
@@ -40,29 +41,36 @@ export default function CatalogPage() {
                 href={`/productos/${product.slug}`}
                 className="block bg-paper border border-line rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-terra no-underline text-ink"
               >
-                <div
-                  className="h-[230px] relative flex items-center justify-center"
-                  style={{ background: GRADIENTS[product.tipo] }}
-                >
+                <div className="h-[230px] relative flex items-center justify-center overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={THUMB_IMGS[product.tipo]}
+                    alt={product.nombre}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0" style={{ background: 'rgba(39,32,25,0.22)' }} />
                   <div
-                    className="bg-white p-2.5 pb-8 rounded-sm"
+                    className="relative z-10 bg-white p-2.5 pb-8 rounded-sm"
                     style={{
-                      boxShadow: '0 10px 24px rgba(39,32,25,0.2)',
+                      boxShadow: '0 10px 24px rgba(39,32,25,0.3)',
                       transform: 'rotate(-3deg)',
                     }}
                   >
-                    <div className="w-28 h-28 bg-white/40 rounded-sm" />
+                    <div className="w-28 h-28 rounded-sm overflow-hidden">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={THUMB_IMGS[product.tipo]} alt="" className="w-full h-full object-cover" aria-hidden />
+                    </div>
                   </div>
                 </div>
                 <div className="p-5">
-                  <h3 className="font-display text-[22px] font-semibold mb-1.5">
+                  <h3 className="font-serif text-[22px] font-semibold mb-1.5">
                     {product.nombre}
                   </h3>
                   <p className="text-[14px] text-ink-soft leading-snug mb-4 min-h-[42px]">
                     {product.descripcion}
                   </p>
                   <div className="flex justify-between items-center pt-3.5 border-t border-line">
-                    <span className="font-display text-[20px] font-semibold">
+                    <span className="font-serif text-[20px] font-semibold">
                       desde {formatGTQ(minPrice)}
                     </span>
                     <span className="text-[12px] font-semibold text-sage bg-[rgba(110,126,99,0.12)] px-2.5 py-1 rounded-full">
