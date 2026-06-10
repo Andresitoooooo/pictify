@@ -175,14 +175,14 @@ function PolaroidFrame({
         style={{
           transform: `rotate(${rotate})`,
           zIndex,
-          boxShadow: '0 18px 40px rgba(39,32,25,0.14)',
+          boxShadow: '0 18px 40px rgba(53,30,40,0.14)',
         }}
       >
         {hasTape && (
           <div
             className="absolute -top-3 left-1/2 w-16 h-5 rounded-sm"
             style={{
-              background: 'rgba(192,85,59,0.22)',
+              background: 'rgba(255,92,52,0.22)',
               transform: 'translateX(-50%) rotate(-3deg)',
             }}
           />
@@ -239,14 +239,14 @@ function ProductCard({
           alt={name}
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0" style={{ background: 'rgba(39,32,25,0.25)' }} />
-        <span className="absolute top-3.5 left-3.5 bg-[rgba(252,249,242,0.92)] text-[11px] font-bold tracking-[0.08em] uppercase px-3 py-1.5 rounded-full text-ink z-10">
+        <div className="absolute inset-0" style={{ background: 'rgba(53,30,40,0.25)' }} />
+        <span className="absolute top-3.5 left-3.5 bg-[rgba(255,255,255,0.92)] text-[11px] font-bold tracking-[0.08em] uppercase px-3 py-1.5 rounded-full text-ink z-10">
           {badge}
         </span>
         <div
           className="bg-white p-2.5 pb-8 rounded-sm relative z-10"
           style={{
-            boxShadow: '0 10px 24px rgba(39,32,25,0.2)',
+            boxShadow: '0 10px 24px rgba(53,30,40,0.2)',
             transform: 'rotate(-3deg)',
           }}
         >
@@ -258,7 +258,7 @@ function ProductCard({
         <p className="text-[14px] text-ink-soft leading-snug mb-4 min-h-[42px]">{desc}</p>
         <div className="flex justify-between items-center pt-3.5 border-t border-line">
           <span className="font-serif text-[20px]">{price}</span>
-          <span className="text-[12px] font-semibold text-sage bg-[rgba(110,126,99,0.12)] px-2.5 py-1 rounded-full">
+          <span className="text-[12px] font-semibold text-sage bg-[rgba(174,184,160,0.12)] px-2.5 py-1 rounded-full">
             {time}
           </span>
         </div>

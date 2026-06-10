@@ -55,7 +55,7 @@ export default function PropertiesPanel({
                 className="h-[58px] rounded-[9px] mb-1.5 border-2 transition-colors duration-200"
                 style={{
                   background: f.bg,
-                  borderColor: filter === f.id ? '#C0553B' : 'transparent',
+                  borderColor: filter === f.id ? '#FF5C34' : 'transparent',
                 }}
               />
               <span className="text-[11px] font-semibold text-ink-soft">{f.label}</span>
@@ -151,7 +151,7 @@ function SliderRow({
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full h-1 rounded-full appearance-none cursor-pointer"
-        style={{ accentColor: '#C0553B' }}
+        style={{ accentColor: '#FF5C34' }}
       />
     </div>
   )

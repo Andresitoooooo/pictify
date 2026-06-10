@@ -1,30 +1,28 @@
 import type { Metadata } from 'next'
-import { Instrument_Serif, Hanken_Grotesk, Caveat } from 'next/font/google'
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
-// Display / titulares / momentos emocionales
-// Instrument Serif: peso único 400, con italic para énfasis editorial
-const instrumentSerif = Instrument_Serif({
+// Display / titulares — Bricolage Grotesque (variable, pesos altos para impacto)
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-nf-serif',
+  weight: ['400', '600', '700', '800'],
+  variable: '--font-nf-display',
   display: 'swap',
 })
 
-// Cuerpo / UI / botones / labels — cargar solo los pesos usados
-const hankenGrotesk = Hanken_Grotesk({
+// Cuerpo / UI / botones / formularios — Inter
+const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-nf-sans',
+  variable: '--font-nf-body',
   display: 'swap',
 })
 
-// Acento manuscrito — solo captions de polaroid y micro-momentos emocionales
-const caveat = Caveat({
+// Labels, números de cuadro 01/02/03, captions de contact-sheet — JetBrains Mono
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: '400',
-  variable: '--font-nf-accent',
+  weight: ['400', '500', '700'],
+  variable: '--font-nf-mono',
   display: 'swap',
 })
 
@@ -42,7 +40,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${instrumentSerif.variable} ${hankenGrotesk.variable} ${caveat.variable}`}
+      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body>{children}</body>
     </html>

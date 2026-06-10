@@ -13,8 +13,8 @@ export default async function OrderPage({
     <div className="min-h-screen bg-cream">
       <Topbar />
       <main className="max-w-[600px] mx-auto px-6 py-20 text-center">
-        <div className="w-16 h-16 rounded-full bg-[rgba(110,126,99,0.15)] flex items-center justify-center mx-auto mb-6">
-          <svg width={32} height={32} viewBox="0 0 24 24" fill="none" stroke="#6E7E63" strokeWidth={2}>
+        <div className="w-16 h-16 rounded-full bg-[rgba(174,184,160,0.15)] flex items-center justify-center mx-auto mb-6">
+          <svg width={32} height={32} viewBox="0 0 24 24" fill="none" stroke="#AEB8A0" strokeWidth={2}>
             <path d="M20 6L9 17l-5-5" />
           </svg>
         </div>
@@ -34,7 +34,7 @@ export default async function OrderPage({
         <div className="flex flex-col gap-3 mt-8">
           <Link
             href="/productos"
-            className="inline-block bg-terra text-white font-semibold text-[14px] px-8 py-4 rounded-full hover:bg-terra-deep transition-colors"
+            className="inline-block bg-terra text-ink font-semibold text-[14px] px-8 py-4 rounded-full hover:bg-terra-deep transition-colors"
           >
             Crear otro pedido
           </Link>

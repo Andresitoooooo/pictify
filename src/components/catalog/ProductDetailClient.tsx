@@ -61,7 +61,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             onClick={() => setSelected(v)}
             className={`border-[1.5px] rounded-xl p-4 text-center cursor-pointer transition-all duration-200 flex-1 min-w-[100px] ${
               selected.id === v.id
-                ? 'border-terra bg-[rgba(192,85,59,0.06)]'
+                ? 'border-terra bg-[rgba(255,92,52,0.06)]'
                 : 'border-line bg-paper hover:border-ink-soft'
             }`}
           >
@@ -71,7 +71,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         ))}
       </div>
 
-      <div className="inline-flex items-center gap-2 bg-[rgba(110,126,99,0.12)] text-sage font-semibold text-[13px] px-3.5 py-2 rounded-full mb-7">
+      <div className="inline-flex items-center gap-2 bg-[rgba(174,184,160,0.12)] text-sage font-semibold text-[13px] px-3.5 py-2 rounded-full mb-7">
         ⏱ Entrega estimada:{' '}
         {calcDeliveryDate(selected.dias_entrega_min, selected.dias_entrega_max)}
       </div>

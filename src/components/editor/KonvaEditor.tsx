@@ -80,14 +80,14 @@ export default function KonvaEditor({
     <div
       className="w-full h-full flex flex-col items-center justify-center relative"
       style={{
-        background: 'radial-gradient(circle at 50% 40%, #fbf6ec, #ecdfca)',
+        background: 'radial-gradient(circle at 50% 40%, #FFFFFF, #E6E0D6)',
       }}
     >
       {/* Dot grid overlay */}
       <div
         className="absolute inset-0 pointer-events-none opacity-50"
         style={{
-          backgroundImage: 'radial-gradient(#E2D6C2 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(#E6E0D6 1px, transparent 1px)',
           backgroundSize: '22px 22px',
         }}
       />
@@ -101,7 +101,7 @@ export default function KonvaEditor({
           className="bg-white relative"
           style={{
             padding: '18px 18px 64px',
-            boxShadow: '0 30px 60px rgba(39,32,25,0.18)',
+            boxShadow: '0 30px 60px rgba(53,30,40,0.18)',
             borderRadius: 3,
             width: frameW,
           }}
@@ -169,7 +169,7 @@ export default function KonvaEditor({
           <div className="absolute bottom-4 left-0 right-0 text-center">
             <span
               className="font-accent text-[20px]"
-              style={{ color: '#42382e' }}
+              style={{ color: '#351E28' }}
             >
               {caption || 'tu momento ☀'}
             </span>
@@ -180,7 +180,7 @@ export default function KonvaEditor({
       {/* Zoom controls */}
       <div
         className="absolute bottom-5 left-1/2 -translate-x-1/2 bg-paper border border-line rounded-full px-2 py-1.5 flex items-center gap-1 z-20"
-        style={{ boxShadow: '0 6px 18px rgba(39,32,25,0.12)' }}
+        style={{ boxShadow: '0 6px 18px rgba(53,30,40,0.12)' }}
       >
         <button
           className="w-7 h-7 rounded-full flex items-center justify-center text-[17px] text-ink hover:bg-cream transition-colors border-none bg-transparent cursor-pointer"

@@ -8,8 +8,8 @@ import dynamic from 'next/dynamic'
 const KonvaEditor = dynamic(() => import('./KonvaEditor'), {
   ssr: false,
   loading: () => (
-    <div className="flex-1 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#fbf6ec,#ecdfca)]">
-      <div className="w-[366px] h-[450px] bg-white animate-pulse rounded-sm" style={{ boxShadow: '0 30px 60px rgba(39,32,25,0.18)' }} />
+    <div className="flex-1 flex items-center justify-center bg-[radial-gradient(circle_at_50%_40%,#FFFFFF,#E6E0D6)]">
+      <div className="w-[366px] h-[450px] bg-white animate-pulse rounded-sm" style={{ boxShadow: '0 30px 60px rgba(53,30,40,0.18)' }} />
     </div>
   ),
 })

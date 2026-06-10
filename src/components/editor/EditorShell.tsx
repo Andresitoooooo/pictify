@@ -66,7 +66,7 @@ export default function EditorShell({
 
       {/* Resolution warning */}
       {resolutionWarning && (
-        <div className="bg-[rgba(192,85,59,0.1)] border-b border-terra/30 px-6 py-2.5 text-[13px] text-terra-deep font-medium">
+        <div className="bg-[rgba(255,92,52,0.1)] border-b border-terra/30 px-6 py-2.5 text-[13px] text-terra-deep font-medium">
           ⚠️ {resolutionWarning}
         </div>
       )}

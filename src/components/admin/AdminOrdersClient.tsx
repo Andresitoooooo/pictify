@@ -5,11 +5,11 @@ import { formatGTQ } from '@/lib/pricing'
 import Button from '@/components/ui/Button'
 
 const STATUS_LABELS: Record<string, { label: string; color: string }> = {
-  pendiente_pago: { label: 'Pendiente',    color: '#5C5247' },
-  pagado:         { label: 'Pagado',       color: '#C0553B' },
-  en_produccion:  { label: 'Produciendo',  color: '#9E3F2B' },
-  despachado:     { label: 'Despachado',   color: '#6E7E63' },
-  entregado:      { label: 'Entregado',    color: '#4a5e3f' },
+  pendiente_pago: { label: 'Pendiente',    color: '#6B5560' },
+  pagado:         { label: 'Pagado',       color: '#FF5C34' },
+  en_produccion:  { label: 'Produciendo',  color: '#E14A24' },
+  despachado:     { label: 'Despachado',   color: '#AEB8A0' },
+  entregado:      { label: 'Entregado',    color: '#7C8A6E' },
   cancelado:      { label: 'Cancelado',    color: '#999' },
 }
 

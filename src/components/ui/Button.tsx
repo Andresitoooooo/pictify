@@ -12,11 +12,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary:
-        'bg-terra text-white shadow-[0_6px_18px_rgba(192,85,59,0.28)] hover:bg-terra-deep hover:-translate-y-px',
+        'bg-terra text-ink shadow-[0_6px_18px_rgba(255,92,52,0.28)] hover:bg-terra-deep hover:-translate-y-px',
       ghost:
         'bg-transparent text-ink border-[1.5px] border-ink hover:bg-ink hover:text-cream',
       sage:
-        'bg-[rgba(110,126,99,0.12)] text-sage hover:bg-[rgba(110,126,99,0.22)]',
+        'bg-[rgba(174,184,160,0.12)] text-sage hover:bg-[rgba(174,184,160,0.22)]',
     }
 
     const sizes = {

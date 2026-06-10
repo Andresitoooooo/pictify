@@ -48,11 +48,11 @@ export default function CatalogPage() {
                     alt={product.nombre}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0" style={{ background: 'rgba(39,32,25,0.22)' }} />
+                  <div className="absolute inset-0" style={{ background: 'rgba(53,30,40,0.22)' }} />
                   <div
                     className="relative z-10 bg-white p-2.5 pb-8 rounded-sm"
                     style={{
-                      boxShadow: '0 10px 24px rgba(39,32,25,0.3)',
+                      boxShadow: '0 10px 24px rgba(53,30,40,0.3)',
                       transform: 'rotate(-3deg)',
                     }}
                   >
@@ -73,7 +73,7 @@ export default function CatalogPage() {
                     <span className="font-serif text-[20px] font-semibold">
                       desde {formatGTQ(minPrice)}
                     </span>
-                    <span className="text-[12px] font-semibold text-sage bg-[rgba(110,126,99,0.12)] px-2.5 py-1 rounded-full">
+                    <span className="text-[12px] font-semibold text-sage bg-[rgba(174,184,160,0.12)] px-2.5 py-1 rounded-full">
                       {tiempo}
                     </span>
                   </div>

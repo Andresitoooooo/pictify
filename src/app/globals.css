@@ -1,28 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Paleta ─────────────────────────────────────────── */
-  --color-cream:      #F3EADB;
-  --color-cream-2:    #FBF6EC;
-  --color-paper:      #FCF9F2;
-  --color-ink:        #272019;
-  --color-ink-soft:   #5C5247;
-  --color-terra:      #C0553B;
-  --color-terra-deep: #9E3F2B;
-  --color-sage:       #6E7E63;
-  --color-line:       #E2D6C2;
+  /* ── Paleta — Sistema "Persimmon" ────────────────────── */
+  --color-cream:      #FAF8F4;   /* base — Paper White */
+  --color-cream-2:    #FFFFFF;   /* superficie elevada */
+  --color-paper:      #FFFFFF;   /* cards */
+  --color-ink:        #351E28;   /* texto sobre claro — Plum Noir */
+  --color-ink-soft:   #6B5560;   /* texto atenuado — plum apagado */
+  --color-terra:      #FF5C34;   /* acento — Persimmon */
+  --color-terra-deep: #E14A24;   /* acento hover/activo */
+  --color-sage:       #AEB8A0;   /* acento calmo — Jade */
+  --color-line:       #E6E0D6;   /* bordes / separadores */
+
+  /* Tokens semánticos nuevos (alias claros para el rediseño) */
+  --color-plum:       #351E28;   /* secciones oscuras */
+  --color-persimmon:  #FF5C34;
+  --color-jade:       #AEB8A0;
 
   /* ── Sistema tipográfico ─────────────────────────────── */
   /*   --font-nf-* son las variables inyectadas por next/font   */
 
-  /* fontFamily.serif  → titulares, precios, nombres de producto */
-  --font-serif: var(--font-nf-serif), "Instrument Serif", Georgia, serif;
+  /* fontFamily.serif  → titulares display (mantengo el nombre del token) */
+  --font-serif:  var(--font-nf-display), "Bricolage Grotesque", system-ui, sans-serif;
 
-  /* fontFamily.sans   → cuerpo, UI, botones, labels, formularios */
-  --font-sans: var(--font-nf-sans), "Hanken Grotesk", system-ui, sans-serif;
+  /* fontFamily.sans   → cuerpo, UI, botones, formularios */
+  --font-sans:   var(--font-nf-body), "Inter", system-ui, sans-serif;
 
-  /* fontFamily.accent → SOLO captions de polaroid y micro-momentos */
-  --font-accent: var(--font-nf-accent), "Caveat", cursive;
+  /* fontFamily.accent → labels, números de cuadro 01/02/03, captions */
+  --font-accent: var(--font-nf-mono), "JetBrains Mono", ui-monospace, monospace;
 }
 
 /* ── Reset mínimo ──────────────────────────────────────── */
@@ -37,21 +42,21 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;         /* 16px base — nunca menos */
   line-height: 1.6;
-  background: #F3EADB;
-  color: #272019;
+  background: var(--color-cream);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* Serif solo en etiquetas de estructura semántica */
+/* Display: Bricolage Grotesque es variable — peso alto para titulares */
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  font-weight: 400;        /* Instrument Serif es de un solo peso */
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
-/* Grain overlay de película — identidad visual */
+/* Grain overlay de película — identidad visual (se mantiene) */
 body::after {
   content: "";
   position: fixed;

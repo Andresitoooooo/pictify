@@ -30,7 +30,7 @@ export default function OrderStatusClient({ orderId }: { orderId: string }) {
   const status = STATUS_LABELS[order.estado] ?? { label: order.estado, icon: '•' }
 
   return (
-    <div className="bg-[rgba(110,126,99,0.1)] rounded-xl px-5 py-4 text-[14px] text-sage font-semibold flex items-center gap-2 justify-center">
+    <div className="bg-[rgba(174,184,160,0.1)] rounded-xl px-5 py-4 text-[14px] text-sage font-semibold flex items-center gap-2 justify-center">
       <span>{status.icon}</span>
       <span>{status.label}</span>
       {order.total_centavos && (

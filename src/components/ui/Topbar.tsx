@@ -13,14 +13,14 @@ export default function Topbar({ cartCount = 0, rightAction }: TopbarProps) {
     <header
       className="flex items-center justify-between px-6 md:px-12 py-5 sticky top-0 z-50 border-b border-line"
       style={{
-        background: 'rgba(243,234,219,0.82)',
+        background: 'rgba(250,248,244,0.82)',
         backdropFilter: 'blur(10px)',
       }}
     >
       <Link href="/" className="flex items-center gap-2 no-underline">
         <span
           className="w-[11px] h-[11px] rounded-full bg-terra inline-block"
-          style={{ boxShadow: '0 0 0 4px rgba(192,85,59,0.18)' }}
+          style={{ boxShadow: '0 0 0 4px rgba(255,92,52,0.18)' }}
         />
         <span className="font-serif font-semibold text-2xl tracking-tight text-ink">
           PictiFy

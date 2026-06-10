@@ -138,7 +138,7 @@ export default function CheckoutClient() {
             </span>
             Método de pago
           </h3>
-          <div className="border-[1.5px] border-terra bg-[rgba(192,85,59,0.05)] rounded-xl p-4 flex items-center gap-3.5 mb-3">
+          <div className="border-[1.5px] border-terra bg-[rgba(255,92,52,0.05)] rounded-xl p-4 flex items-center gap-3.5 mb-3">
             <div className="w-5 h-5 rounded-full border-[6px] border-terra bg-white shrink-0" />
             <div className="flex-1">
               <strong className="text-[15px] font-semibold block">Tarjeta de crédito o débito</strong>
@@ -191,7 +191,7 @@ export default function CheckoutClient() {
           <span>{formatGTQ(total)}</span>
         </div>
 
-        <div className="bg-[rgba(110,126,99,0.12)] rounded-xl px-3.5 py-3 flex items-center gap-2.5 text-[13px] text-sage font-semibold my-5">
+        <div className="bg-[rgba(174,184,160,0.12)] rounded-xl px-3.5 py-3 flex items-center gap-2.5 text-[13px] text-sage font-semibold my-5">
           ⏱ Entrega estimada: <strong className="text-sage">{eta}</strong>
         </div>
 
