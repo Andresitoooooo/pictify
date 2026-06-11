@@ -35,7 +35,7 @@ export default function Topbar({ cartCount = 0, rightAction }: TopbarProps) {
           Productos
         </Link>
         <a href="/#como-funciona" className="hover:text-ink transition-colors">Cómo funciona</a>
-        <a href="/#inspiracion" className="hover:text-ink transition-colors">Inspiración</a>
+        <a href="/#formatos" className="hover:text-ink transition-colors">Formatos</a>
       </nav>
 
       {rightAction ?? (

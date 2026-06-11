@@ -34,7 +34,7 @@ export default function V2Nav() {
       }}
     >
       <div className="max-w-[1320px] mx-auto px-6 md:px-10 h-[68px] flex items-center justify-between">
-        <Link href="/v2" className="flex items-center gap-2 no-underline">
+        <Link href="/" className="flex items-center gap-2 no-underline">
           <span
             className="w-[11px] h-[11px] rounded-full bg-terra inline-block"
             style={{ boxShadow: '0 0 0 4px rgba(255,92,52,0.18)' }}
