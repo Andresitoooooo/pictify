@@ -31,7 +31,12 @@
 }
 
 /* ── Reset mínimo ──────────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* En @layer base para que las utilidades de Tailwind (px-*, py-*) ganen
+   sobre este reset. Sin la capa, al estar "unlayered" anulaba todo el
+   padding de las utilidades en TODO el app (bug latente). */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+}
 
 html, body {
   height: 100%;
