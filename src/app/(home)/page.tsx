@@ -321,7 +321,7 @@ export default function V2Home() {
               <div className="flex flex-col gap-2.5">
                 <span className="font-accent text-[10px] tracking-[0.22em] uppercase text-cream/40 mb-1">Empezar</span>
                 <Link href="/productos" className="text-cream/75 text-[14px] hover:text-terra transition-colors no-underline">Crear el mío</Link>
-                <Link href="/v2" className="text-cream/75 text-[14px] hover:text-terra transition-colors no-underline">Inicio</Link>
+                <Link href="/" className="text-cream/75 text-[14px] hover:text-terra transition-colors no-underline">Inicio</Link>
               </div>
             </nav>
           </div>
